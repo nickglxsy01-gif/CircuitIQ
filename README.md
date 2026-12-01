@@ -1,262 +1,169 @@
-# ⚡ CircuitIQ – Learn. Build. Debug.
+# CircuitIQ – AI-Powered ESP32 Circuit Analysis & Intelligent Diagnostics
 
-### An Intelligent, Vision-Based Electronics Learning and Physical Circuit Verification Platform
+**CircuitIQ** is an AI-powered web platform designed to simplify electronics development, ESP32 prototyping, circuit analysis, and hardware troubleshooting. It brings circuit image analysis, embedded code debugging, and hardware diagnostics together in one place.
 
-<p align="center">
-  <strong>Learn the concept. Build the circuit. Check the supported layout.</strong>
-</p>
+## 🚀 Project Overview
 
----
+Working with electronic circuits can be challenging, especially when identifying incorrect wiring, debugging code, configuring GPIO pins, and troubleshooting hardware problems.
 
-## 🚀 About CircuitIQ
-
-CircuitIQ is an intelligent electronics learning platform designed to bridge the gap between theoretical electronics education and real-world hardware practice.
-
-It combines structured electronics learning, interactive quizzes, guided circuit-building activities, and AI-powered assistance with a vision-based breadboard checking system.
-
-Our goal is to help beginners understand electronics, build physical circuits, identify supported component-placement errors, and learn how to correct them.
-
-## 💡 Problem Statement
-
-Electronics beginners often face difficulties when moving from theoretical knowledge to practical circuit implementation.
-
-Common challenges include:
-
-- Difficulty identifying incorrect wire connections.
-- Incorrect component placement on breadboards.
-- Confusion while understanding circuit diagrams.
-- Difficulty identifying circuit errors.
-- Dependence on teachers or experienced individuals for debugging.
-- Lack of immediate feedback during practical learning.
-
-Traditional circuit simulators cannot directly inspect a student's physical breadboard circuit.
-
-**CircuitIQ aims to bridge the gap between virtual electronics learning and real-world hardware practice.**
+CircuitIQ aims to solve these challenges through an integrated platform that helps users analyze circuit images, detect potential code and connection issues, communicate with ESP32 hardware, and receive understandable troubleshooting suggestions.
 
 ## ✨ Key Features
 
-### 📚 1. LEARN – Interactive Electronics Learning
+### 1. AI Circuit Photo Checker
+- Upload circuit images for analysis.
+- Identify visible electronic components.
+- Analyze potential wiring and connection mistakes.
+- Provide suggestions for correcting detected issues.
 
-- Structured electronics learning modules.
-- Detailed topic-wise study materials.
-- AI-generated study notes.
-- Interactive topic-wise quizzes.
-- Learning progress tracking.
-- Beginner-friendly explanations.
+### 2. Intelligent Code Analyzer
+- Analyze ESP32 embedded code.
+- Identify syntax and potential logical errors.
+- Detect GPIO configuration mismatches.
+- Explain errors and suggest improvements.
+- Generate corrected code suggestions.
 
-### 🔌 2. BUILD – Hands-on Circuit Learning
+### 3. ESP32 Hardware Connectivity
+- Connect ESP32 through USB serial communication.
+- Communicate with the board using the Web Serial API.
+- Receive serial output and firmware diagnostic responses.
+- Display connection and diagnostic status.
 
-- Guided circuit-building activities.
-- Practical electronics experiments.
-- Component exploration and understanding.
-- Step-by-step circuit implementation.
-- Progressive learning from basic electronics to embedded systems.
+### 4. Circuit Diagnostics
+- Compare expected circuit behaviour with available diagnostic results.
+- Help investigate possible wiring, GPIO, and communication problems.
+- Support voltage and current diagnostics when compatible measurement hardware is connected.
 
-### 🔍 3. DEBUG – Vision-Based Breadboard Verification
+### 5. Troubleshooting Assistance
+- Explain detected issues in simple language.
+- Suggest possible causes of circuit failures.
+- Recommend corrective actions.
+- Help users understand the relationship between code and hardware.
 
-This is the core innovation of CircuitIQ.
+## 🛠️ Technologies and Tools
 
-The proposed computer vision system aims to:
-
-1. Capture or upload a photograph of a physical breadboard circuit.
-2. Correct image perspective and lighting variations.
-3. Identify candidate component insertion points.
-4. Map insertion points to predefined breadboard nodes.
-5. Compare the detected arrangement with a reference circuit.
-6. Identify supported component-placement mismatches.
-7. Generate understandable explanations and correction steps.
-8. Request another photograph when detection confidence is insufficient.
-
-### 🤖 4. AI-Powered Assistance
-
-CircuitIQ integrates Google Gemini for:
-
-- Generating study notes.
-- Creating topic-wise quizzes.
-- Explaining confirmed circuit-placement errors.
-- Providing beginner-friendly, step-by-step guidance.
-
-**Important:** Computer vision and the rule-based engine determine supported placement mismatches. Gemini is used for explanations, not for deciding whether a circuit is incorrect.
-
-## 🧠 Core Innovation
-
-### Reference-Based Physical Breadboard Verification
-
-CircuitIQ focuses on detecting supported component-placement errors in a predefined physical breadboard layout.
-
-The proposed system uses:
-
-- OpenCV image preprocessing.
-- Perspective correction.
-- Breadboard hole localization.
-- Component-leg insertion-point estimation.
-- Breadboard node mapping.
-- Reference-based comparison.
-- Rule-based error detection.
-- Confidence-based abstention.
-
-If the image is unclear or detection confidence is insufficient, the system should request a retake instead of providing an unreliable diagnosis.
-
-## ⚙️ Technology Stack
-
-| Layer | Technology |
+| Category | Technologies |
 |---|---|
-| Frontend | React, TypeScript |
+| Frontend | React.js, TypeScript, HTML, CSS, JavaScript |
 | Backend | Python, FastAPI |
-| Computer Vision | OpenCV |
-| Database | Supabase |
-| AI Integration | Google Gemini API |
-| AI Development | Google AI Studio |
+| AI Integration | AI-based image and code analysis |
+| Hardware | ESP32 Development Board |
+| Embedded Programming | C/C++, Arduino Framework |
+| Communication | USB Serial, Web Serial API |
+| Compilation | Arduino CLI, ESP32 Arduino Core |
+| Data Exchange | JSON |
+| Development Tools | Visual Studio Code, PowerShell |
+| Version Control | Git, GitHub |
 
-## 🔄 How CircuitIQ Works
+*Adjust this list to match the technologies and dependencies actually present in the final source code.*
 
-```text
-          LEARN
-            |
-            v
-    Understand Electronics
-            |
-            v
-           BUILD
-            |
-            v
-    Assemble Physical Circuit
-            |
-            v
-           DEBUG
-            |
-            v
-    Upload Breadboard Photo
-            |
-            v
-     OpenCV Image Processing
-            |
-            v
-  Component Placement Detection
-            |
-            v
-     Breadboard Node Mapping
-            |
-            v
-   Reference-Based Comparison
-            |
-            v
-      Rule-Based Diagnosis
-            |
-            v
-     AI-Assisted Explanation
-            |
-            v
-       Correct and Retest
+## 🔌 Hardware Requirements
+
+- ESP32 development board
+- USB data cable
+- Breadboard
+- Jumper wires
+- LEDs and resistors
+- Sensors and other compatible electronic components
+- Suitable external voltage/current measurement hardware for electrical measurements
+
+## 💻 Software Requirements
+
+- Windows, Linux, or macOS
+- Modern browser with Web Serial API support for browser-based serial connectivity
+- Python (for backend services)
+- Node.js and npm (for frontend development)
+- Arduino CLI or Arduino IDE
+- ESP32 Arduino board package
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/CircuitIQ.git
 ```
 
-## 🌟 What Makes CircuitIQ Different?
+### 2. Navigate to the Project Folder
 
-| Feature | Conventional Learning Tools | CircuitIQ |
-|---|---|---|
-| Electronics theory | Yes | Yes |
-| Interactive quizzes | Available | Yes |
-| Virtual simulation | Available | Supporting feature |
-| Physical breadboard checking | Not the primary workflow | Core innovation |
-| Reference-based node verification | Not the primary workflow | Proposed core feature |
-| Guided physical retesting | Varies | Proposed feature |
+```bash
+cd CircuitIQ
+```
 
-CircuitIQ complements existing simulation platforms by bringing attention to physical breadboard practice and supported placement verification.
+### 3. Install Frontend Dependencies
 
-## 🔬 Initial Prototype Scope
+```bash
+npm install
+```
 
-The first version focuses on a controlled environment to ensure technical feasibility:
+### 4. Install Backend Dependencies
 
-- One predefined breadboard.
-- One low-voltage LED circuit.
-- Known reference component placement.
-- Supported placement-mismatch detection.
+If the project includes a `requirements.txt` file:
 
-The initial prototype does not claim to detect hidden jumper wires, resistor values, LED polarity, or electrical continuity from photographs.
+```bash
+pip install -r requirements.txt
+```
 
-## 📊 Validation Plan
+### 5. Start the Application
 
-Our proposed pilot includes:
+Use the startup commands defined in the project's configuration. For example:
 
-- 60 image captures.
-- 30 nominal circuit images.
-- 30 seeded-fault circuit images.
-- Multiple builds, students, camera angles, and lighting conditions.
-- Labelled fault locations.
-- Separate evaluation for different fault types.
+```bash
+npm run dev
+```
 
-### Proposed Performance Targets
+Start the backend separately using the project's configured FastAPI entry point.
 
-| Metric | Target |
-|---|---:|
-| Mismatch Precision | ≥90% |
-| Recall | ≥90% |
-| False Positive Rate | ≤5% (long-term target) |
-| Usable Image Coverage | ≥70% |
+> **Note:** Exact commands and environment variables depend on the final repository structure. Check the project configuration and setup instructions before running.
 
-*These are proposed targets, not achieved experimental results.*
+## 📖 How to Use
 
-## 🛣️ Future Roadmap
+1. Open the CircuitIQ web application.
+2. Upload a circuit image to analyze its visible connections.
+3. Open the Code Analyzer and submit your ESP32 code.
+4. Review detected errors and suggested corrections.
+5. Connect the ESP32 board using a USB data cable.
+6. Select the serial port and establish communication.
+7. Run supported firmware diagnostics.
+8. Review available results and troubleshooting recommendations.
 
-**Phase 1 – Reference Circuit**
-- Define known breadboard geometry.
-- Establish the reference LED layout.
+## 🎯 Problem We Solve
 
-**Phase 2 – Computer Vision**
-- OpenCV image rectification.
-- Breadboard hole localization.
-- Component-leg detection.
+Traditional electronics development often requires separate tools for circuit inspection, code debugging, hardware communication, and troubleshooting.
 
-**Phase 3 – Intelligent Debugging**
-- Breadboard node mapping.
-- Rule-based diagnosis.
-- Confidence-based abstention.
+CircuitIQ aims to bring these activities into one platform, reducing manual effort and helping students and developers understand and resolve electronics development problems.
 
-**Phase 4 – Testing and Deployment**
-- User interface integration.
-- Hardware testing.
-- Lab-based pilot.
-- Performance evaluation.
+## 🔮 Future Scope
 
-### Long-Term Vision
+- Support for Arduino, Raspberry Pi Pico, and other microcontrollers.
+- Advanced component recognition and wiring verification.
+- Real-time voltage and current monitoring.
+- Sensor and communication protocol diagnostics.
+- Circuit simulation and automatic diagram generation.
+- Advanced AI-powered hardware fault detection.
+- Improved expected-versus-actual circuit behaviour analysis.
 
-- Support more electronic components and circuit configurations.
-- Introduce additional breadboard layouts.
-- Add advanced electronics experiments.
-- Expand into microcontroller learning.
-- Introduce Embedded C and embedded systems projects.
-- Develop more comprehensive hardware debugging assistance.
+## 👥 Target Audience
 
-## 🌍 Expected Impact
+- Engineering students
+- Electronics beginners
+- IoT developers
+- Embedded systems programmers
+- Hardware prototyping enthusiasts
+- Researchers and makers
 
-CircuitIQ aims to:
+## 🌟 Project Impact
 
-- Make electronics learning more practical.
-- Reduce beginners' dependence on external debugging assistance.
-- Encourage hands-on hardware experimentation.
-- Provide faster and understandable feedback.
-- Connect theoretical concepts with real-world implementation.
+CircuitIQ aims to make electronics development more accessible by combining AI-assisted analysis, embedded programming support, and hardware diagnostics. It can help users learn faster, troubleshoot more effectively, and develop ESP32-based prototypes with greater confidence.
 
-Our long-term vision is to make CircuitIQ a practical learning companion for electronics students, laboratories, and technical training institutes.
-
-## 👥 Project Information
+## 🏷️ Project Information
 
 - **Project Name:** CircuitIQ
-- **Category:** EdTech | Electronics | Computer Vision | Open Innovation
-- **Hackathon:** BUILDX
-- **Project Team:** Team NEXA
+- **Project Type:** AI + IoT + Embedded Systems + Web Development
+- **Primary Hardware:** ESP32
+- **Application Type:** Web-Based Platform
+- **Purpose:** Intelligent Circuit Analysis and Hardware Troubleshooting
 
-## 📌 Project Status
+## 📄 License
 
-CircuitIQ is being developed as a phased hackathon project.
-
-The current concept defines the electronics learning platform and the proposed physical breadboard verification architecture. The photo-checking prototype and laboratory pilot are planned development milestones.
-
----
-
-<p align="center">
-  <h3>⚡ CircuitIQ</h3>
-  <strong>Learn. Build. Debug.</strong>
-  <br/>
-  Making electronics learning more practical, intelligent, and accessible.
-</p>
+This project is developed for educational, prototyping, and hackathon purposes. Add a suitable open-source license, such as MIT, if you intend to distribute the project under those terms.
